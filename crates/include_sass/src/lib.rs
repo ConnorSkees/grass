@@ -96,10 +96,13 @@ pub fn include_sass(item: TokenStream) -> TokenStream {
         fs: &StdFs,
     };
 
-    let value = input.value();
+    let value = std::path::PathBuf::from(input.value());
 
     let css = match grass_compiler::from_path(
-        value,
+        std::env::var_os("CARGO_MANIFEST_DIR")
+            .map(std::path::PathBuf::from)
+            .map(|p| p.join(&value))
+            .unwrap_or(value),
         &options
             .fs(&fs)
             .style(grass_compiler::OutputStyle::Compressed),
