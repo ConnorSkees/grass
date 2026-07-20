@@ -93,7 +93,7 @@ pub use grass_compiler::{
 #[cfg_attr(doc_cfg, doc(cfg(feature = "macro")))]
 macro_rules! include {
     ($path:literal) => {
-        $crate::__internal::include_sass::include_sass!($path);
+        $crate::__internal::include_sass::include_sass!($path)
     };
 }
 
